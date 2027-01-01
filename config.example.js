@@ -11,3 +11,6 @@ window.TELEGRAM_CHAT_ID = "YOUR_CHAT_ID";
 
 // Optional: where Hex-Die is hosted (enables the "Open in Hex-Die" button), e.g. "https://kingbbwe.github.io/Hex-Die/"
 window.HEXDIE_URL = "YOUR_HEXDIE_URL";
+
+// Optional: where SentientHub is hosted (enables the "Open in SentientHub" button)
+window.SENTIENTHUB_URL = "YOUR_SENTIENTHUB_URL";

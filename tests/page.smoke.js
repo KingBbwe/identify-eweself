@@ -114,6 +114,10 @@ function load(pre) {
   const url = w.__opened[0] || '';
   const back = C.fromFragment(url.slice(url.indexOf('#')));
   ok('handoff URL carries the Character in its fragment', url.startsWith('https://example.test/hexdie/#character=') && back && C.validateCharacter(back).ok, url.slice(0, 50));
+  ok('no SentientHub button without its address', $('open-hub').style.display === 'none');
+  w = await load(x => { x.SENTIENTHUB_URL = 'https://example.test/hub/'; }); $ = id => w.document.getElementById(id);
+  $('forge-identity').click(); $('open-hub').click();
+  ok('SentientHub handoff carries the Character', (w.__opened[0] || '').startsWith('https://example.test/hub/#character=') && C.validateCharacter(C.fromFragment(w.__opened[0].slice(w.__opened[0].indexOf('#')))).ok);
   w = await load(); $ = id => w.document.getElementById(id); $('download-character').disabled = false; $('download-character').click();
   ok('download before forging is refused politely', (w.__alerts || []).some(a => /Forge an identity first/.test(a)));
 
