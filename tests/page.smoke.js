@@ -152,6 +152,15 @@ function load(pre) {
     w = await load(x => { x.navigator.vibrate = p => { (x.__vib = x.__vib || []).push(p); return true; }; }); w.vibrate(200);
     ok('with a Vibration API the phone vibrates instead', (w.__vib || [])[0] === 200 && !w.document.getElementById('hapticTap'));
   }
+
+  // ---- portrait and sound
+  { let w = await load(), okAll = true, art = 0, sig = 0; const A = require('../avatars.js'), fs = require('fs');
+    for (let i = 0; i < 80; i++) { w.localStorage.removeItem('idForgeSession'); w.document.getElementById('forge-identity').click(); const c = JSON.parse(w.localStorage.getItem('auldEweCharacter')), im = w.document.querySelector('#result .avatar img');
+      if (A.ART[c.lineage.name]) { art++; if (!im || !im.src.endsWith(A.ART[c.lineage.name] + '.webp')) okAll = false; } else { sig++; if (im || !w.document.querySelector('#result .av-sigil')) okAll = false; } }
+    ok('80 forges: the portrait (or sigil) always matches the lineage', okAll && art > 0 && sig > 0, art + ' portraits, ' + sig + ' sigils');
+    ok('forging plays the forge sound', w.AuldEweSound.__log.at(-1) === 'forge');
+    w.document.getElementById('soundBtn').click(); const n = w.AuldEweSound.__log.length; w.document.getElementById('forge-identity').click(); ok('mute silences it', w.AuldEweSound.__log.length === n);
+    ok('sound and portrait files exist', ['select', 'forge', 'override'].every(f => fs.existsSync(path.join(__dirname, '..', 'assets/sounds', f + '.mp3'))) && Object.values(A.ART).every(f => fs.existsSync(path.join(__dirname, '..', 'assets/avatars', f + '.webp')))); }
   console.log(checks.map(c => c.join('  ')).join('\n')); console.log('JS errors:', errors.length ? errors : 'none');
   process.exit(checks.some(c => c[0] === 'FAIL') || errors.length ? 1 : 0);
 })();
