@@ -402,6 +402,7 @@
         <button id="download-character" disabled>Download JSON</button>
         <button id="rename-character">Rename</button>
         <button id="open-hexdie" style="display:none" disabled>Open in Hex-Die</button>
+        <button id="open-hub" style="display:none" disabled>Open in SentientHub</button>
         <!-- Telegram Button: hidden on hosted copies with no bot token -->
         <button id="telegram-button"><i class="fab fa-telegram"></i> Telegram</button>
       </div>
@@ -4079,6 +4080,7 @@ document.getElementById("pdf-preview").addEventListener("contextmenu", manualPdf
           try { localStorage.setItem(CHARACTER_KEY, AuldEweCharacter.toJSONText(c)); } catch (e) {}
           document.getElementById('download-character').disabled = false;
           document.getElementById('open-hexdie').disabled = false;
+          document.getElementById('open-hub').disabled = false;
         } catch (e) { console.warn('Character not exportable yet:', e.message); }
       }
       // Allocation controls: one delegated listener, so redrawing the list never loses its handlers.
@@ -4102,14 +4104,15 @@ document.getElementById("pdf-preview").addEventListener("contextmenu", manualPdf
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       });
-      // Handoff to Hex-Die by URL fragment (never sent to a server). Hidden unless HEXDIE_URL is set in config.local.js.
-      if (window.HEXDIE_URL && window.HEXDIE_URL !== 'YOUR_HEXDIE_URL') {
-        document.getElementById('open-hexdie').style.display = '';
-        document.getElementById('open-hexdie').addEventListener('click', function () {
+      // Handoff to the other apps by URL fragment (never sent to a server). Each button is hidden unless its address is set in config.local.js.
+      [['open-hexdie', window.HEXDIE_URL, 'YOUR_HEXDIE_URL'], ['open-hub', window.SENTIENTHUB_URL, 'YOUR_SENTIENTHUB_URL']].forEach(function (x) {
+        if (!x[1] || x[1] === x[2]) return;
+        document.getElementById(x[0]).style.display = '';
+        document.getElementById(x[0]).addEventListener('click', function () {
           var c; try { c = currentCharacter(); } catch (e) { alert('Forge an identity first.'); return; }
-          window.open(window.HEXDIE_URL + '#' + AuldEweCharacter.toFragment(c), '_blank');
+          window.open(x[1] + '#' + AuldEweCharacter.toFragment(c), '_blank');
         });
-      }
+      });
     </script>
       <script>
       // Fate overrides. Ram/Ewe and the age band start unchosen: the forge decides. Choosing one overrides fate and costs

@@ -12,5 +12,6 @@ cat > dist/config.local.js <<CFG
 window.TELEGRAM_BOT_TOKEN = window.TELEGRAM_BOT_TOKEN || "";
 window.TELEGRAM_CHAT_ID = window.TELEGRAM_CHAT_ID || "";
 window.HEXDIE_URL = window.HEXDIE_URL || "${HEXDIE_URL:-YOUR_HEXDIE_URL}";
+window.SENTIENTHUB_URL = window.SENTIENTHUB_URL || "${SENTIENTHUB_URL:-https://sentienthub.onrender.com/}";
 CFG
 echo "built dist/: $(ls dist | tr '\n' ' ')"
