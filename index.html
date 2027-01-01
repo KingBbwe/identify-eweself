@@ -353,15 +353,18 @@
   <script src="rolls.js"></script>
   <script src="character.js"></script>
   <script src="haptics.js"></script>
+  <script src="sound.js"></script>
+  <script src="avatars.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <body>
     <nav>
   <ul>
     <li><strong>Nomenclatorium</strong></li>
-    <li><a href="#" id="howToPlayBtn" style="color: var(--text-light);">How to Play</a></li>
+    <li class="nav-right"><button id="soundBtn" type="button"></button><a href="#" id="howToPlayBtn">How to Play</a></li>
   </ul>
 </nav>
+  <script>AuldEweSound.only(["select", "forge", "override"]); AuldEweSound.button(document.getElementById("soundBtn"));</script>
     <main class="container">
       <div class="title-block">
         <h1>The Chronicles of Auld Ewe</h1>
@@ -1394,6 +1397,9 @@ function forgeIdentity() {
   // Display the inner world section
   document.getElementById("inner-world").style.display = "block";
   persistCharacter();
+  // The portrait rises above the name, with the forge sound.
+  document.querySelector("#result .name-reveal").prepend(AuldEweAvatar.build({ name: userSession.name || name, lineage: lineage, nameHexagram: userSession.originalHexagram }));
+  AuldEweSound.play("forge");
 }
 
 document.getElementById("more-details").addEventListener("click", function () {
@@ -4126,6 +4132,7 @@ document.getElementById("pdf-preview").addEventListener("contextmenu", manualPdf
           if (!reforge && charged[kind]) { note("Preference: " + label + " (already paid for).", true); return; }
           var s = load(); s.overrides = (s.overrides || 0) + 1; save(s); charged[kind] = true;
           note("Fate overridden: " + label + ". −1 attribute point" + (reforge ? ". Reforging…" : " on the next forge."), true);
+          AuldEweSound.play("override");
           if (reforge) forgeIdentity();
         }
         ["ram", "ewe"].forEach(function (id) {
