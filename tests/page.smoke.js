@@ -35,7 +35,7 @@ function load(pre) {
 
   { const AX = require('../aetherix.js'); let good = true;
     for (let i = 0; i < 80; i++) { $('forge-identity').click(); const c = JSON.parse(w.localStorage.getItem('auldEweCharacter')), t = $('world-ties').textContent, h = AX.home(c.lineage.name);
-      if (!t.includes(AX.FREQ[c.dc.spiritual.value]) || t.includes('Homeland') !== !!h || (h && !t.includes(h.place))) good = false; }
+      if (!t.includes(AX.FREQ[c.dc.spiritual.value]) || t.includes('Homeland') !== !!h || (h && !t.includes(h.place)) || (!h && !t.includes(AX.origin(c.lineage.name)))) good = false; }
     ok('80 forges: homeland and aetherix attunement match the Character', good); }
 
   // ---- allocation: fresh page, single forge (no reroll penalty yet)
