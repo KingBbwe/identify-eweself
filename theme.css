@@ -278,3 +278,7 @@ button#soundBtn { display: inline-block; width: 2.2rem; height: 2rem; margin: 0;
 /* icons: built-in symbols, so no outside stylesheet is needed */
 .fa { font-style: normal; } .fa-users::before { content: '👥'; } .fa-language::before { content: '🗣️'; } .fa-balance-scale::before { content: '⚖️'; } .fa-magic::before { content: '✨'; }
 .fa-scroll::before { content: '📜'; } .fa-coins::before { content: '🪙'; } .fa-bolt::before { content: '⚡'; } .fa-fire::before { content: '🔥'; }
+
+/* ---------------- homeland and aetherix ---------------- */
+.world-card { padding: 1rem 1.2rem; background: rgba(139, 92, 246, 0.08); border: 1px solid rgba(139, 92, 246, 0.45); } .world-card p { margin: 0 0 0.7rem; } .world-card p:last-child { margin: 0; }
+.world-card strong { display: block; color: #8f95b8; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
