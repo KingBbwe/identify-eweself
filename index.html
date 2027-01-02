@@ -4092,6 +4092,7 @@ document.getElementById("pdf-preview").addEventListener("contextmenu", manualPdf
         function row(parent, k, v) { var p = add('p', null, null, parent); add('strong', k, null, p); p.appendChild(document.createTextNode(' ' + v)); }
         var h = AX.home(c.lineage.name), dc = c.dc.spiritual.value, b = AX.band(dc), s;
         if (h) { add('h3', 'Homeland'); s = add('div', null, 'world-card'); row(s, 'Settlement:', h.settlement.replace(/^the /, 'The ') + ', ' + h.place); if (h.alliances.length) row(s, h.alliances.length > 1 ? 'Alliances:' : 'Alliance:', h.alliances.join(', ')); }
+        if (!h && AX.origin(c.lineage.name)) { add('h3', 'Origin'); s = add('div', null, 'world-card'); add('p', AX.origin(c.lineage.name), null, s); }
         add('h3', 'Aetherix Attunement'); s = add('div', null, 'world-card');
         row(s, 'Your frequency:', AX.FREQ[dc] + ' (hexagram ' + dc + ', your Spiritual DC)');
         row(s, 'Slabs you can work:', 'hexagrams ' + b.from + ' to ' + b.to);

@@ -11,8 +11,9 @@ test('every device can be paid for within the in-game Fuddy cap', () => {
   const g = A.device('Aetheric Compass'); assert.deepStrictEqual([g.type, g.acquire, g.use, g.per, A.fuddyPrice(g)], [1, 20, 1, 'week', 1]);
 });
 test('every outcome has its own words', () => { const s = new Set(); for (const w of A.WORKS) for (const p of [true, false]) for (const t of 'TCD') s.add(A.tell(w.id, 18, p, t)); assert.strictEqual(s.size, 12); });
-test('every homeland belongs to a playable lineage; only four have none in the sources', () => {
+test('every homeland belongs to a playable lineage; the four made lineages have an origin instead', () => {
   const s = require('fs').readFileSync(require('path').join(__dirname, '../index.html'), 'utf8'), b = s.slice(s.search(/lineages\s*=\s*\[/)), names = [...b.slice(0, b.indexOf('];')).matchAll(/\bname: "([^"]+)"/g)].map(m => m[1]);
   assert.strictEqual(names.length, 16); for (const n of Object.keys(A.HOMES)) assert.ok(names.includes(n), n);
   assert.deepStrictEqual(names.filter(n => !A.home(n)).sort(), ['Elder Ewelings', 'Luminary Ewelings', 'Mechanized Tinkerweaves', 'Noble Ewelings']);
+  for (const n of names) assert.ok(!!A.home(n) !== !!A.origin(n), n);
 });
