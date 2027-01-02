@@ -33,6 +33,11 @@ function load(pre) {
   ok('both modes and all four bands occur across forges', modes.size === 2 && bands.size === 4, [...bands].join(','));
   ok('download enabled after forging', $('download-character').disabled === false);
 
+  { const AX = require('../aetherix.js'); let good = true;
+    for (let i = 0; i < 80; i++) { $('forge-identity').click(); const c = JSON.parse(w.localStorage.getItem('auldEweCharacter')), t = $('world-ties').textContent, h = AX.home(c.lineage.name);
+      if (!t.includes(AX.FREQ[c.dc.spiritual.value]) || t.includes('Homeland') !== !!h || (h && !t.includes(h.place))) good = false; }
+    ok('80 forges: homeland and aetherix attunement match the Character', good); }
+
   // ---- allocation: fresh page, single forge (no reroll penalty yet)
   w = await load(); $ = id => w.document.getElementById(id);
   $('forge-identity').click();

@@ -351,6 +351,7 @@
   <script src="skills.js"></script>
   <script src="rolls.js"></script>
   <script src="character.js"></script>
+  <script src="aetherix.js"></script>
   <script src="haptics.js"></script>
   <script src="sound.js"></script>
   <script src="avatars.js"></script>
@@ -1282,6 +1283,7 @@ function forgeIdentity() {
       <p><i class="fa fa-bolt"></i> <strong>Critical Effect:</strong> ${tribe.criticalEffect}</p>
       <p><i class="fa fa-fire"></i> <strong>Burn:</strong> ${tribe.burn}</p>
     </div>
+    <div id="world-ties"></div>
   `;
   document.getElementById("heritage-result").innerHTML = heritageHTML;
   document.getElementById("heritage-result").style.display = "block";
@@ -4083,9 +4085,21 @@ document.getElementById("pdf-preview").addEventListener("contextmenu", manualPdf
       // ---- Character export (Move 4): the Character object is the source of truth; PDF and Telegram are views of it ----
       var CHARACTER_KEY = 'auldEweCharacter';
       function currentCharacter() { return AuldEweCharacter.buildCharacter(userSession); }
+      // Homeland and aetherix attunement: both follow from the finished Character, so nothing new is stored in the file.
+      function paintWorldTies(c) {
+        var box = document.getElementById('world-ties'), AX = window.AuldEweAetherix; if (!box) return; box.textContent = '';
+        function add(tag, text, cls, parent) { var n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; (parent || box).appendChild(n); return n; }
+        function row(parent, k, v) { var p = add('p', null, null, parent); add('strong', k, null, p); p.appendChild(document.createTextNode(' ' + v)); }
+        var h = AX.home(c.lineage.name), dc = c.dc.spiritual.value, b = AX.band(dc), s;
+        if (h) { add('h3', 'Homeland'); s = add('div', null, 'world-card'); row(s, 'Settlement:', h.settlement.replace(/^the /, 'The ') + ', ' + h.place); if (h.alliances.length) row(s, h.alliances.length > 1 ? 'Alliances:' : 'Alliance:', h.alliances.join(', ')); }
+        add('h3', 'Aetherix Attunement'); s = add('div', null, 'world-card');
+        row(s, 'Your frequency:', AX.FREQ[dc] + ' (hexagram ' + dc + ', your Spiritual DC)');
+        row(s, 'Slabs you can work:', 'hexagrams ' + b.from + ' to ' + b.to);
+        add('p', 'With aetherix you can craft devices, amplify abilities and alter conditions. Gangas and Doshis do not work with it.', null, s);
+      }
       function persistCharacter() {
         try {
-          var c = currentCharacter();
+          var c = currentCharacter(); paintWorldTies(c);
           try { localStorage.setItem(CHARACTER_KEY, AuldEweCharacter.toJSONText(c)); } catch (e) {}
           document.getElementById('download-character').disabled = false;
           document.getElementById('open-hexdie').disabled = false;
